@@ -1,8 +1,7 @@
 # Privacy Policy for CodeSavvy (Chrome Extension)
 
 **Effective Date:** June 2, 2026  
-**Last Updated:** October 30, 2026  
-**Version:** 2.4.4.10  
+**Last Updated:** December 1, 2026  
 **Online Web Version:** [https://mahdialaaaldin.github.io/codesavvy-docs/privacy.html](https://mahdialaaaldin.github.io/codesavvy-docs/privacy.html)
 
 ---
@@ -11,8 +10,8 @@
 
 **CodeSavvy** is a privacy-first AI writing assistant, persistent element zapper, webpage unlocker, and developer toolkit for Google Chrome.
 
-* **Zero Browsing History or Telemetry:** We do not use analytics scripts, tracking pixels, or telemetry SDKs.
-* **100% Local Storage:** All settings, custom AI presets, per-website Element Zapper rules, transformation history, and optional API keys are stored exclusively on your device via `chrome.storage.local` and `localStorage`.
+* **Browsing history and usage records:** CodeSavvy does not track browsing history. Free AI keeps usage records for rate limiting and abuse prevention, as described below.
+* **On-device settings and history:** All settings, custom AI presets, per-website Element Zapper rules, transformation history, and optional API keys are stored exclusively on your device via `chrome.storage.local` and `localStorage`.
 * **Minimal 5-Permission Footprint:** CodeSavvy requests only 5 essential permissions (`activeTab`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`) and **zero host permissions** (`<all_urls>` is not requested).
 
 ---
@@ -32,7 +31,8 @@ CodeSavvy stores the following data locally inside your browser:
 
 CodeSavvy never reads or transmits webpage text in the background. Text is processed **only** when you explicitly trigger an AI Writing action or AI Page Studio tool:
 
-* **Zero-Setup Free AI Tier (Default):** Selected text and prompt instructions are sent over encrypted HTTPS to the stateless CodeSavvy Cloud Worker (`https://codesavvy-ai.malaadin192.workers.dev`) to generate the response. The worker enforces anonymous rate limits (**50 requests/day** and **5 requests/minute burst limit**; developer quotes are unlimited) and never logs, stores, or retains prompts or responses.
+* **Free AI (default):** Free AI sends the prompt, which can include selected text or page content, and any system instructions over HTTPS to CodeSavvy’s Cloudflare Worker. The request includes a random installation ID and the local date for rate limiting. The Worker forwards the AI request to an upstream provider. The Chrome Web Store listing identifies Google Gemini and Groq as providers.
+* **Free AI usage records:** CodeSavvy does not store submitted text. It keeps usage records tied to the installation ID for rate limiting and abuse prevention. These records can include request counts, approximate country and city, time zone, and browser type.
 * **Personal Google Gemini API Key Tier:** When you supply your own Google Gemini API key, requests go directly from your browser to Google's official API endpoint (`https://generativelanguage.googleapis.com`) over HTTPS (`x-goog-api-key` header) with zero intermediate servers.
 
 ---

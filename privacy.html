@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeSavvy — Privacy Policy &amp; Minimal Permissions Disclosure (v2.4.4.10)</title>
+    <title>CodeSavvy — Privacy Policy &amp; Minimal Permissions Disclosure</title>
     <link rel="icon" type="image/png" href="assets/icons/icon48.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,15 +212,14 @@
     <div class="privacy-container">
         <section class="hero-box">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <span class="badge badge-secondary">🛡️ ZERO TELEMETRY</span>
+                <span class="badge badge-secondary">🛡️ NO BROWSING HISTORY TRACKING</span>
                 <span class="badge badge-primary">🔒 5 MINIMAL PERMISSIONS</span>
-                <span class="badge badge-secondary">📅 UPDATED: OCTOBER 30, 2026 (v2.4.4.10)</span>
+                <span class="badge badge-secondary">📅 UPDATED: DECEMBER 1, 2026</span>
             </div>
             <h1>Privacy Policy &amp; Security Disclosure</h1>
             <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                CodeSavvy is engineered on a strict <strong>local-first, minimal-permission</strong> architecture. We do
-                not track your browsing history, we do not run analytics or telemetry scripts, and we never sell or
-                store your personal data.
+                CodeSavvy stores your extension settings and transformation history on your device. Free AI keeps
+                usage records to enforce request limits and prevent abuse.
             </p>
         </section>
 
@@ -230,7 +229,7 @@
                 <p>No analytics SDKs, no telemetry pixels, and no background monitoring of the websites you visit.</p>
             </div>
             <div class="summary-card">
-                <h3>💾 100% Local Storage</h3>
+                <h3>💾 On-device Settings and History</h3>
                 <p>Your theme settings, custom AI presets, history logs, per-site Zapper rules, and optional API key
                     stay on your device.</p>
             </div>
@@ -279,14 +278,8 @@
                 shortcut, or run an analysis in AI Page Studio:
             </p>
             <ul>
-                <li><strong>Option A — Zero-Setup Free AI Tier (Default):</strong> When using the built-in Free AI mode
-                    (no API key required), your selected text and prompt instruction are sent over encrypted HTTPS to
-                    the stateless CodeSavvy Cloud Worker proxy
-                    (<code>https://codesavvy-ai.malaadin192.workers.dev</code>) to fulfill the request. The worker
-                    enforces anonymous rate limits (<strong>50 requests/day</strong> and <strong>5 requests/minute burst
-                        limit</strong>; developer quotes are unlimited) and immediately discards the request
-                    payload—<strong>no prompts, text selections, or outputs are logged or stored in any
-                        database</strong>.</li>
+                <li><strong>Free AI (default)</strong>. Free AI sends the prompt, which can include selected text or page content, and any system instructions over HTTPS to CodeSavvy’s Cloudflare Worker. The request includes a random installation ID and the local date for rate limiting. The Worker forwards the AI request to an upstream provider. The Chrome Web Store listing identifies Google Gemini and Groq as providers.</li>
+                <li><strong>Free AI usage records</strong>. CodeSavvy does not store submitted text. It keeps usage records tied to the installation ID for rate limiting and abuse prevention. These records can include request counts, approximate country and city, time zone, and browser type.</li>
                 <li><strong>Option B — Personal Google Gemini API Key Tier:</strong> When you configure your own Google
                     Gemini API key in Settings, requests are sent directly from your browser to Google's official Gemini
                     API endpoint (<code>https://generativelanguage.googleapis.com</code>) using encrypted HTTPS headers
